@@ -5,4 +5,7 @@ https://:deployment.vpnmm-blog.pages.dev/*
   X-Robots-Tag: noindex, nofollow
 
 /robots.txt
-  Cache-Control: public, max-age=300, must-revalidate
+  Cache-Control: no-store, max-age=0, must-revalidate
+
+/sitemap-all.xml
+  Cache-Control: no-cache, max-age=0, must-revalidate

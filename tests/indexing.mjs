@@ -21,10 +21,11 @@ const site = "https://vpnmm.blog/";
 assert.equal(
   read("robots.txt"),
   production
-    ? "User-agent: *\nAllow: /\n\nSitemap: https://vpnmm.blog/sitemap.xml\n"
+    ? "User-agent: *\nAllow: /\n\nSitemap: https://vpnmm.blog/sitemap-all.xml\n"
     : "User-agent: *\nDisallow: /\n",
 );
 const headers = read("_headers");
+assert.match(headers, /\/robots\.txt\n  Cache-Control: no-store,/);
 assert(!headers.includes("https://vpnmm.blog/"));
 assert.deepEqual(
   headers.split("\n").filter((line) => line.startsWith("https://")),
@@ -49,6 +50,16 @@ const maps = (file, root) => {
 };
 const parts = maps("sitemap.xml", "sitemapindex");
 const urls = parts.flatMap((f) => maps(f, "urlset"));
+const direct = maps("sitemap-all.xml", "urlset");
+assert.deepEqual(direct, urls);
+const flat = load(read("sitemap-all.xml"), { xml: true });
+assert.equal(flat("urlset > url").length, urls.length);
+const revisions = JSON.parse(readFileSync("content/revisions.json", "utf8"));
+flat("urlset > url").each((i, node) => {
+  const entry = flat(node);
+  assert.equal(entry.children("loc").text(), site + urls[i]);
+  assert.equal(entry.children("lastmod").text(), revisions["/" + urls[i]].date);
+});
 assert.equal(new Set(parts).size, parts.length);
 assert.equal(new Set(urls).size, urls.length);
 assert(!urls.includes("404.html"));
@@ -73,6 +84,7 @@ for (const file of html) {
 console.log(
   "PASS",
   target,
+  "single sitemap matches",
   parts.length,
   "child maps",
   urls.length,

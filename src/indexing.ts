@@ -14,6 +14,6 @@ export function robotsMeta(path: string, production = isPublicBuild()) {
 
 export function robotsText(production = isPublicBuild()) {
   return production
-    ? "User-agent: *\nAllow: /\n\nSitemap: https://vpnmm.blog/sitemap.xml\n"
+    ? "User-agent: *\nAllow: /\n\nSitemap: https://vpnmm.blog/sitemap-all.xml\n"
     : "User-agent: *\nDisallow: /\n";
 }

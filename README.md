@@ -17,7 +17,8 @@ npm run preview
 
 ## 正式站与预览
 
-- Cloudflare Pages 的 `main` 构建通过 `CF_PAGES=1` 与 `CF_PAGES_BRANCH=main` 识别。正式站允许抓取，在 robots.txt 中声明 https://vpnmm.blog/sitemap.xml 。404 保持 noindex。Pages 的默认域名和部署别名通过 `public/_headers` 返回禁止索引的响应头。
+- Cloudflare Pages 的 `main` 构建通过 `CF_PAGES=1` 与 `CF_PAGES_BRANCH=main` 识别。正式站允许抓取，404 保持 noindex。Pages 的默认域名和部署别名通过 `public/_headers` 返回禁止索引的响应头。
+- 正式站 robots.txt 声明单文件站点地图 https://vpnmm.blog/sitemap-all.xml ，可直接提交。原有 https://vpnmm.blog/sitemap.xml 和分区地图继续可用。两个入口共用规范网址与修改日期，运行 `node tests/indexing.mjs production` 可核对正式构建。切换地图不会清除搜索引擎已缓存的抓取规则。
 - `npm run build:production` 可在本地生成允许索引的 Apache 静态包。`npm run build:preview` 强制预览模式。两者都会替换 dist，请分开存放产物。
 - 回退至禁止索引状态时将生产构建环境变量 `VPNMM_INDEX_MODE` 设为 `preview` 并重新构建。上线后须核对实际响应，单独确认搜索平台抓取与收录。
 

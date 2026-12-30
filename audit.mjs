@@ -316,6 +316,14 @@ const xml = (type, tag, urls) =>
   ">";
 for (let [group, urls] of Object.entries(groups))
   write("dist/map-" + group + ".xml", xml("urlset", "url", urls));
+// Provide a direct URL list alongside the existing partitioned sitemap index.
+const allUrls = Object.values(groups).flat();
+assert.equal(allUrls.length, index.length);
+assert.equal(new Set(allUrls).size, allUrls.length);
+assert(allUrls.length > 0 && allUrls.length <= 50000);
+const directMap = xml("urlset", "url", allUrls);
+assert(Buffer.byteLength(directMap) <= 50 * 1024 * 1024);
+write("dist/sitemap-all.xml", directMap);
 write(
   "dist/sitemap.xml",
   xml(
