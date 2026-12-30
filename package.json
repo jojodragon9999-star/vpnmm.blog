@@ -1,0 +1,55 @@
+{
+  "name": "vpnmm",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "directories": {
+    "test": "tests"
+  },
+  "scripts": {
+    "test": "node tests/test.mjs",
+    "build": "node scripts/revisions.mjs && node art.mjs && astro build && node audit.mjs",
+    "check": "tsc --noEmit && astro check",
+    "preview": "astro preview --host 127.0.0.1",
+    "content:count": "python3 scripts/run.py audit",
+    "content:audit": "python3 scripts/run.py audit",
+    "keywords:discover": "python3 scripts/run.py audit",
+    "keywords:cluster": "python3 scripts/run.py audit",
+    "keywords:audit": "python3 scripts/run.py audit",
+    "pages:matrix": "python3 scripts/run.py audit",
+    "pages:upgrade-plan": "python3 scripts/run.py audit",
+    "links:recommend": "python3 scripts/run.py audit",
+    "links:graph": "python3 scripts/run.py audit",
+    "links:audit": "python3 scripts/run.py audit",
+    "seo:audit": "python3 scripts/run.py audit",
+    "privacy:audit": "node scripts/safety.mjs",
+    "research:recalculate": "node scripts/research.mjs && python3 scripts/measure.py",
+    "data:validate": "node scripts/research.mjs",
+    "build:preview": "python3 scripts/run.py preview",
+    "search:index": "npm run build",
+    "growth:weekly": "python3 scripts/run.py weekly",
+    "test:e2e": "python3 scripts/run.py e2e",
+    "release:check": "node scripts/release.mjs",
+    "build:production": "node scripts/release.mjs --production"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "UNLICENSED",
+  "type": "module",
+  "dependencies": {
+    "@types/node": "^26.6.12",
+    "astro": "^5.18.2",
+    "cheerio": "^1.2.0",
+    "lucide": "^1.96.0",
+    "opencc-js": "^1.4.2",
+    "playwright-core": "^1.66.1",
+    "typescript": "^5.9.3"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.4",
+    "@astrojs/language-server": "^2.15.4",
+    "axe-core": "^4.14.1",
+    "prettier": "^3.10.3"
+  },
+  "private": true
+}

@@ -1,0 +1,37 @@
+---
+import {createHash} from 'node:crypto'
+import {readFileSync} from 'node:fs'
+const asset=(path:string)=>path+'?v='+createHash('sha256').update(readFileSync('public'+path)).digest('hex').slice(0,12)
+import {pages,footer} from '../pages'
+import {brands} from '../data'
+import revisions from '../../content/revisions.json'
+import {icon,a,register,planCode,cost} from '../ui'
+export function getStaticPaths(){return pages.map(page=>({params:{path:page.url.slice(1).replace(/\/$/,'')||undefined},props:{page}}))}
+const {page:p}=Astro.props
+const date=revisions[p.url as keyof typeof revisions].date
+const home=p.url==='/',base='https://vpnmm.blog',url=base+p.url,title=home?'专线机场推荐与优惠码查询｜IEPL、IPLC套餐对比 - 专线vpn':p.url==='/knowledge/traffic-reset/'?'机场流量多久重置？每月 1 号、开通日与 30 天刷新怎么算 - 专线vpn':p.title+' - 专线vpn'
+const nav=[['/brands/','专线精选'],['/pricing/','套餐对比'],['/coupons/','优惠券'],['/guides/','使用指南'],['/knowledge/','知识中心'],['/tools/','实用工具']]
+const crumbs=[{title:'首页',url:'/'},...pages.filter(x=>x.url!=='/'&&p.url.startsWith(x.url)).sort((a,b)=>a.url.length-b.url.length)]
+const org={'@id':base+'/#publisher','@type':'Organization',name:'专线vpn',url:base+'/'}
+const schema={'@context':'https://schema.org','@graph':[org,...p.url==='/pricing/'?[{'@type':'Dataset',name:p.title,description:p.desc,url,creator:org,distribution:{'@type':'DataDownload',contentUrl:base+'/catalog.json',encodingFormat:'application/json'}}]:[],...p.url.startsWith('/tools/')&&p.html.includes('data-calc=')?[{'@type':'SoftwareApplication',name:p.title,applicationCategory:'UtilitiesApplication',operatingSystem:'Web',url}]:[],{'@type':'WebSite','@id':base+'/#site',publisher:{'@id':base+'/#publisher'},name:'专线vpn',alternateName:'VPNMM',url:base+'/'},{'@type':'WebPage','@id':url+'#page',isPartOf:{'@id':base+'/#site'},name:title,description:p.desc,url,inLanguage:'zh-CN',dateModified:date,author:org},{'@type':'BreadcrumbList',itemListElement:crumbs.map((c,i)=>({'@type':'ListItem',position:i+1,name:c.title,item:base+c.url}))},...p.url==='/brands/'?[{'@type':'ItemList',itemListElement:brands.map((b,i)=>({'@type':'ListItem',position:i+1,name:b.name,url:base+b.url}))}]:[],...p.html.includes('<article>')?[{'@type':'Article',headline:p.title,author:org,dateModified:date,mainEntityOfPage:url}]:[]]}
+---
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="robots" content="noindex,nofollow"/><title>{title}</title><meta name="description" content={home?'专线vpn整理IEPL、IPLC专线机场资料，提供可信云等品牌的套餐价格、优惠码、注册入口及年付成本换算，帮助你了解不同线路与流量方案。':p.desc}/><link rel="canonical" href={url}/><link rel="icon" href="/favicon.svg"/><meta property="og:title" content={title}/><meta property="og:type" content={p.html.includes("<article>")?"article":"website"}/><meta property="og:url" content={url}/><meta property="og:description" content={p.desc}/><meta property="og:image" content={base+'/og.jpg'}/><meta name="twitter:card" content="summary_large_image"/><link rel="stylesheet" href={asset('/style.css')}/><script is:inline type="application/ld+json" set:html={JSON.stringify(schema)}/></head>
+<body class={home?'home':''}>
+<header><a href="/" class="logo"><img src="/favicon.svg" width="50" height="50" alt=""/> <span>专线vpn<small>VPNMM.BLOG</small></span></a>
+<details class="basic-menu"><summary aria-controls="site-nav">菜单</summary></details>
+<nav id="site-nav" aria-label="主导航" set:html={nav.map(([u,t])=>a(u,t,p.url.startsWith(u)?'active':'')).join('')}></nav>
+<button id="search" aria-label="站内搜索"><Fragment set:html={icon('Search',21)}/><span>站内搜索</span></button><button id="menu" aria-controls="site-nav" aria-expanded="false" aria-label="菜单" set:html={icon('Menu')}></button></header>
+<main>
+{home?<div class="hero"><div class="inner"><img fetchpriority="high" class="aya" width="1254" height="1254" src="/aya.webp" srcset="/aya-sm.webp 720w, /aya.webp 1254w" sizes="(max-width:700px) 75vw, 620px" alt="领航员绫羽与飞行兔云团"/><div class="intro"><div class="eyebrow"><Fragment set:html={icon('Plane',19)}/> SAKURA TERMINAL <span></span> 樱空航站楼</div>
+<h1>专线怎么选？<br/><b>先看月用量。</b></h1>
+<p>从线路类型、每月流量到真实付款周期，<br/>帮你看懂专线机场套餐，找到适用的优惠券。</p>
+<div class="flows">{['60GB','150GB','300GB','更多流量'].map((t,i)=><a href={'/brands/?gb='+(i===3?'超过300GB':t)}>{t}<Fragment set:html={icon(i===3?'ArrowRight':'ChevronRight',17)}/></a>)}</div></div></div></div>:<div class="cover"><div class="wrap"><img class="coverArt" src={'/art/'+p.url.split('/').filter(Boolean).join('-')+'.svg'} width="360" height="210" alt={p.title+'专题登机牌'}/><div class="crumb">{crumbs.slice(0,-1).map(c=><a href={c.url}>{c.title}　/　</a>)}{p.title}</div><h1>{p.title}</h1><p>{p.desc}</p></div></div>}
+<div class="wrap content">
+{!home&&['/about/','/guides/','/404.html','/tools/'].includes(p.url)&&<img class="buddy" src={p.url==='/about/'?'/aya-sm.webp':'/momo.svg'} width="104" height="100" alt="樱空航站楼领航伙伴"/>}
+<Fragment set:html={p.html}/>
+<small>专线vpn 编辑组　·　内容整理 <time>{date}</time></small>
+</div></main>
+<footer><div class="wrap"><b>专线vpn　/　VPNMM.BLOG</b><p>穿过云层，找到适合你的专线。</p>{[...nav,...footer].map(([u,t])=><a href={u}>{t}</a>)}<small>注册入口含推广链接，本站可能获得佣金。资料未独立核验，请以结算页为准。</small></div></footer>
+<dialog><form method="dialog"><input placeholder="搜索品牌、优惠码、文章…" aria-label="站内搜索" id="query"/><button>关闭</button></form><div id="hits"></div><div hidden id="none"><img src="/momo.svg" width="74" height="64" alt="云团"/>没有找到相关内容，请换个关键词。</div></dialog>
+<div id="toast" hidden role="status" aria-live="polite"><img src="/momo.svg" width="50" height="44" alt=""/><span></span></div>
+<script is:inline type="application/json" id="data" set:html={JSON.stringify({brands:/id="filter"|id="budget"|id="choices"|data-calc="5"/.test(p.html)?p.html.includes('id="choices"')?brands.map(b=>({...b,plans:b.plans.map(p=>({...p,monthlyDisplay:cost(p)})),action:register(b),codeButtons:b.plans.map(planCode)})):brands:[]})}/><script is:inline defer src={asset('/app.js')}></script></body></html>

@@ -1,0 +1,646 @@
+{
+  "static": [
+    "/404.html",
+    "/",
+    "/about/",
+    "/ai-production/",
+    "/ai-tools/",
+    "/brands/",
+    "/clients/",
+    "/compare/",
+    "/contact/",
+    "/coupons/",
+    "/dedicated/",
+    "/disclosure/",
+    "/editorial-policy/",
+    "/guides/",
+    "/knowledge/",
+    "/methodology/",
+    "/pricing/",
+    "/privacy/",
+    "/research/",
+    "/resources/",
+    "/sitemap/",
+    "/software/",
+    "/tools/",
+    "/brands/breeze-network/",
+    "/brands/dalaoyun/",
+    "/brands/edge-node/",
+    "/brands/firefly/",
+    "/brands/flash-leap/",
+    "/brands/invisible/",
+    "/brands/kuajie-cloud/",
+    "/brands/sogo-cloud/",
+    "/brands/trust-cloud/",
+    "/brands/u1s1/",
+    "/brands/weitu-cloud/",
+    "/brands/xingdaomeng/",
+    "/brands/yifanyun/",
+    "/brands/yunjiexian/",
+    "/clients/android/",
+    "/clients/ios/",
+    "/clients/linux/",
+    "/clients/macos/",
+    "/clients/windows/",
+    "/dedicated/bgp/",
+    "/dedicated/dedicated-vs-relay/",
+    "/dedicated/iepl/",
+    "/dedicated/iepl-vs-iplc/",
+    "/dedicated/iplc/",
+    "/dedicated/relay/",
+    "/knowledge/billing-cycle/",
+    "/knowledge/device-limits/",
+    "/knowledge/traffic-multiplier/",
+    "/knowledge/traffic-reset/",
+    "/knowledge/troubleshooting/",
+    "/pricing/cost-per-gb/",
+    "/pricing/monthly/",
+    "/pricing/pay-as-you-go/",
+    "/pricing/yearly/",
+    "/research/coupon/",
+    "/research/cycle/",
+    "/research/price/",
+    "/research/traffic/",
+    "/tools/annual-cost/",
+    "/tools/coupon/",
+    "/tools/monthly-cost/",
+    "/tools/multiplier/",
+    "/tools/one-time/",
+    "/tools/traffic-cost/",
+    "/tools/traffic-estimator/",
+    "/knowledge/traffic-multiplier/reconcile/",
+    "/research/price/budget/",
+    "/research/traffic/measurement/"
+  ],
+  "sitemap": [
+    "/",
+    "/brands/",
+    "/brands/trust-cloud/",
+    "/brands/breeze-network/",
+    "/brands/dalaoyun/",
+    "/brands/firefly/",
+    "/brands/flash-leap/",
+    "/brands/kuajie-cloud/",
+    "/brands/weitu-cloud/",
+    "/brands/u1s1/",
+    "/brands/sogo-cloud/",
+    "/brands/xingdaomeng/",
+    "/brands/yifanyun/",
+    "/brands/invisible/",
+    "/brands/yunjiexian/",
+    "/brands/edge-node/",
+    "/compare/",
+    "/coupons/",
+    "/pricing/",
+    "/pricing/monthly/",
+    "/pricing/yearly/",
+    "/pricing/pay-as-you-go/",
+    "/pricing/cost-per-gb/",
+    "/research/",
+    "/research/traffic/",
+    "/research/cycle/",
+    "/research/coupon/",
+    "/research/price/",
+    "/research/price/budget/",
+    "/research/traffic/measurement/",
+    "/tools/",
+    "/tools/monthly-cost/",
+    "/tools/traffic-cost/",
+    "/tools/annual-cost/",
+    "/tools/traffic-estimator/",
+    "/tools/one-time/",
+    "/tools/coupon/",
+    "/tools/multiplier/",
+    "/dedicated/",
+    "/dedicated/iepl/",
+    "/dedicated/iplc/",
+    "/dedicated/iepl-vs-iplc/",
+    "/dedicated/bgp/",
+    "/dedicated/relay/",
+    "/dedicated/dedicated-vs-relay/",
+    "/knowledge/",
+    "/knowledge/traffic-reset/",
+    "/knowledge/traffic-multiplier/",
+    "/knowledge/billing-cycle/",
+    "/knowledge/device-limits/",
+    "/knowledge/troubleshooting/",
+    "/knowledge/traffic-multiplier/reconcile/",
+    "/clients/",
+    "/clients/windows/",
+    "/clients/macos/",
+    "/clients/android/",
+    "/clients/ios/",
+    "/clients/linux/",
+    "/ai-tools/",
+    "/resources/",
+    "/software/",
+    "/ai-production/",
+    "/about/",
+    "/methodology/",
+    "/editorial-policy/",
+    "/disclosure/",
+    "/privacy/",
+    "/contact/",
+    "/guides/",
+    "/sitemap/"
+  ],
+  "pages": [
+    {
+      "url": "/404.html",
+      "effectiveHan": 25,
+      "outgoing": 25,
+      "contentGrade": "C",
+      "depth": 1
+    },
+    {
+      "url": "/",
+      "effectiveHan": 112,
+      "outgoing": 131,
+      "contentGrade": "T",
+      "depth": 0
+    },
+    {
+      "url": "/about/",
+      "effectiveHan": 120,
+      "outgoing": 23,
+      "contentGrade": "C",
+      "depth": 1
+    },
+    {
+      "url": "/ai-production/",
+      "effectiveHan": 172,
+      "outgoing": 25,
+      "contentGrade": "C",
+      "depth": 1
+    },
+    {
+      "url": "/ai-tools/",
+      "effectiveHan": 154,
+      "outgoing": 25,
+      "contentGrade": "C",
+      "depth": 1
+    },
+    {
+      "url": "/brands/",
+      "effectiveHan": 117,
+      "outgoing": 69,
+      "contentGrade": "T",
+      "depth": 1
+    },
+    {
+      "url": "/clients/",
+      "effectiveHan": 115,
+      "outgoing": 44,
+      "contentGrade": "T",
+      "depth": 1
+    },
+    {
+      "url": "/compare/",
+      "effectiveHan": 101,
+      "outgoing": 29,
+      "contentGrade": "T",
+      "depth": 1
+    },
+    {
+      "url": "/contact/",
+      "effectiveHan": 125,
+      "outgoing": 22,
+      "contentGrade": "T",
+      "depth": 1
+    },
+    {
+      "url": "/coupons/",
+      "effectiveHan": 96,
+      "outgoing": 59,
+      "contentGrade": "T",
+      "depth": 1
+    },
+    {
+      "url": "/dedicated/",
+      "effectiveHan": 97,
+      "outgoing": 29,
+      "contentGrade": "C",
+      "depth": 1
+    },
+    {
+      "url": "/disclosure/",
+      "effectiveHan": 166,
+      "outgoing": 23,
+      "contentGrade": "C",
+      "depth": 1
+    },
+    {
+      "url": "/editorial-policy/",
+      "effectiveHan": 165,
+      "outgoing": 23,
+      "contentGrade": "C",
+      "depth": 1
+    },
+    {
+      "url": "/guides/",
+      "effectiveHan": 12463,
+      "outgoing": 78,
+      "contentGrade": "S++",
+      "depth": 1
+    },
+    {
+      "url": "/knowledge/",
+      "effectiveHan": 85,
+      "outgoing": 34,
+      "contentGrade": "C",
+      "depth": 1
+    },
+    {
+      "url": "/methodology/",
+      "effectiveHan": 181,
+      "outgoing": 23,
+      "contentGrade": "C",
+      "depth": 1
+    },
+    {
+      "url": "/pricing/",
+      "effectiveHan": 98,
+      "outgoing": 84,
+      "contentGrade": "T",
+      "depth": 1
+    },
+    {
+      "url": "/privacy/",
+      "effectiveHan": 164,
+      "outgoing": 23,
+      "contentGrade": "C",
+      "depth": 1
+    },
+    {
+      "url": "/research/",
+      "effectiveHan": 102,
+      "outgoing": 35,
+      "contentGrade": "T",
+      "depth": 1
+    },
+    {
+      "url": "/resources/",
+      "effectiveHan": 148,
+      "outgoing": 25,
+      "contentGrade": "C",
+      "depth": 1
+    },
+    {
+      "url": "/sitemap/",
+      "effectiveHan": 53,
+      "outgoing": 91,
+      "contentGrade": "T",
+      "depth": 1
+    },
+    {
+      "url": "/software/",
+      "effectiveHan": 155,
+      "outgoing": 25,
+      "contentGrade": "C",
+      "depth": 1
+    },
+    {
+      "url": "/tools/",
+      "effectiveHan": 104,
+      "outgoing": 31,
+      "contentGrade": "T",
+      "depth": 1
+    },
+    {
+      "url": "/brands/breeze-network/",
+      "effectiveHan": 236,
+      "outgoing": 55,
+      "contentGrade": "T",
+      "depth": 2
+    },
+    {
+      "url": "/brands/dalaoyun/",
+      "effectiveHan": 201,
+      "outgoing": 42,
+      "contentGrade": "T",
+      "depth": 2
+    },
+    {
+      "url": "/brands/edge-node/",
+      "effectiveHan": 177,
+      "outgoing": 58,
+      "contentGrade": "T",
+      "depth": 2
+    },
+    {
+      "url": "/brands/firefly/",
+      "effectiveHan": 176,
+      "outgoing": 48,
+      "contentGrade": "T",
+      "depth": 2
+    },
+    {
+      "url": "/brands/flash-leap/",
+      "effectiveHan": 162,
+      "outgoing": 48,
+      "contentGrade": "T",
+      "depth": 2
+    },
+    {
+      "url": "/brands/invisible/",
+      "effectiveHan": 160,
+      "outgoing": 48,
+      "contentGrade": "T",
+      "depth": 2
+    },
+    {
+      "url": "/brands/kuajie-cloud/",
+      "effectiveHan": 150,
+      "outgoing": 48,
+      "contentGrade": "T",
+      "depth": 2
+    },
+    {
+      "url": "/brands/sogo-cloud/",
+      "effectiveHan": 165,
+      "outgoing": 48,
+      "contentGrade": "T",
+      "depth": 2
+    },
+    {
+      "url": "/brands/trust-cloud/",
+      "effectiveHan": 316,
+      "outgoing": 55,
+      "contentGrade": "T",
+      "depth": 2
+    },
+    {
+      "url": "/brands/u1s1/",
+      "effectiveHan": 152,
+      "outgoing": 49,
+      "contentGrade": "T",
+      "depth": 2
+    },
+    {
+      "url": "/brands/weitu-cloud/",
+      "effectiveHan": 191,
+      "outgoing": 49,
+      "contentGrade": "T",
+      "depth": 2
+    },
+    {
+      "url": "/brands/xingdaomeng/",
+      "effectiveHan": 146,
+      "outgoing": 48,
+      "contentGrade": "T",
+      "depth": 2
+    },
+    {
+      "url": "/brands/yifanyun/",
+      "effectiveHan": 149,
+      "outgoing": 48,
+      "contentGrade": "T",
+      "depth": 2
+    },
+    {
+      "url": "/brands/yunjiexian/",
+      "effectiveHan": 151,
+      "outgoing": 49,
+      "contentGrade": "T",
+      "depth": 2
+    },
+    {
+      "url": "/clients/android/",
+      "effectiveHan": 144,
+      "outgoing": 26,
+      "contentGrade": "C",
+      "depth": 2
+    },
+    {
+      "url": "/clients/ios/",
+      "effectiveHan": 135,
+      "outgoing": 26,
+      "contentGrade": "C",
+      "depth": 2
+    },
+    {
+      "url": "/clients/linux/",
+      "effectiveHan": 138,
+      "outgoing": 26,
+      "contentGrade": "C",
+      "depth": 2
+    },
+    {
+      "url": "/clients/macos/",
+      "effectiveHan": 124,
+      "outgoing": 26,
+      "contentGrade": "C",
+      "depth": 2
+    },
+    {
+      "url": "/clients/windows/",
+      "effectiveHan": 146,
+      "outgoing": 26,
+      "contentGrade": "C",
+      "depth": 2
+    },
+    {
+      "url": "/dedicated/bgp/",
+      "effectiveHan": 185,
+      "outgoing": 33,
+      "contentGrade": "C",
+      "depth": 2
+    },
+    {
+      "url": "/dedicated/dedicated-vs-relay/",
+      "effectiveHan": 195,
+      "outgoing": 36,
+      "contentGrade": "C",
+      "depth": 2
+    },
+    {
+      "url": "/dedicated/iepl/",
+      "effectiveHan": 192,
+      "outgoing": 33,
+      "contentGrade": "C",
+      "depth": 2
+    },
+    {
+      "url": "/dedicated/iepl-vs-iplc/",
+      "effectiveHan": 225,
+      "outgoing": 37,
+      "contentGrade": "C",
+      "depth": 2
+    },
+    {
+      "url": "/dedicated/iplc/",
+      "effectiveHan": 187,
+      "outgoing": 33,
+      "contentGrade": "C",
+      "depth": 2
+    },
+    {
+      "url": "/dedicated/relay/",
+      "effectiveHan": 197,
+      "outgoing": 36,
+      "contentGrade": "C",
+      "depth": 2
+    },
+    {
+      "url": "/knowledge/billing-cycle/",
+      "effectiveHan": 147,
+      "outgoing": 27,
+      "contentGrade": "C",
+      "depth": 2
+    },
+    {
+      "url": "/knowledge/device-limits/",
+      "effectiveHan": 147,
+      "outgoing": 26,
+      "contentGrade": "C",
+      "depth": 2
+    },
+    {
+      "url": "/knowledge/traffic-multiplier/",
+      "effectiveHan": 120,
+      "outgoing": 27,
+      "contentGrade": "C",
+      "depth": 2
+    },
+    {
+      "url": "/knowledge/traffic-reset/",
+      "effectiveHan": 162,
+      "outgoing": 26,
+      "contentGrade": "C",
+      "depth": 2
+    },
+    {
+      "url": "/knowledge/troubleshooting/",
+      "effectiveHan": 178,
+      "outgoing": 26,
+      "contentGrade": "C",
+      "depth": 2
+    },
+    {
+      "url": "/pricing/cost-per-gb/",
+      "effectiveHan": 95,
+      "outgoing": 90,
+      "contentGrade": "T",
+      "depth": 2
+    },
+    {
+      "url": "/pricing/monthly/",
+      "effectiveHan": 85,
+      "outgoing": 76,
+      "contentGrade": "T",
+      "depth": 2
+    },
+    {
+      "url": "/pricing/pay-as-you-go/",
+      "effectiveHan": 83,
+      "outgoing": 32,
+      "contentGrade": "T",
+      "depth": 2
+    },
+    {
+      "url": "/pricing/yearly/",
+      "effectiveHan": 107,
+      "outgoing": 59,
+      "contentGrade": "T",
+      "depth": 2
+    },
+    {
+      "url": "/research/coupon/",
+      "effectiveHan": 105,
+      "outgoing": 86,
+      "contentGrade": "T",
+      "depth": 2
+    },
+    {
+      "url": "/research/cycle/",
+      "effectiveHan": 148,
+      "outgoing": 29,
+      "contentGrade": "T",
+      "depth": 2
+    },
+    {
+      "url": "/research/price/",
+      "effectiveHan": 12577,
+      "outgoing": 74,
+      "contentGrade": "S++",
+      "depth": 2
+    },
+    {
+      "url": "/research/traffic/",
+      "effectiveHan": 99,
+      "outgoing": 73,
+      "contentGrade": "T",
+      "depth": 2
+    },
+    {
+      "url": "/tools/annual-cost/",
+      "effectiveHan": 78,
+      "outgoing": 26,
+      "contentGrade": "T",
+      "depth": 2
+    },
+    {
+      "url": "/tools/coupon/",
+      "effectiveHan": 87,
+      "outgoing": 27,
+      "contentGrade": "T",
+      "depth": 2
+    },
+    {
+      "url": "/tools/monthly-cost/",
+      "effectiveHan": 71,
+      "outgoing": 26,
+      "contentGrade": "T",
+      "depth": 2
+    },
+    {
+      "url": "/tools/multiplier/",
+      "effectiveHan": 108,
+      "outgoing": 26,
+      "contentGrade": "T",
+      "depth": 2
+    },
+    {
+      "url": "/tools/one-time/",
+      "effectiveHan": 75,
+      "outgoing": 27,
+      "contentGrade": "T",
+      "depth": 2
+    },
+    {
+      "url": "/tools/traffic-cost/",
+      "effectiveHan": 75,
+      "outgoing": 27,
+      "contentGrade": "T",
+      "depth": 2
+    },
+    {
+      "url": "/tools/traffic-estimator/",
+      "effectiveHan": 85,
+      "outgoing": 27,
+      "contentGrade": "T",
+      "depth": 2
+    },
+    {
+      "url": "/knowledge/traffic-multiplier/reconcile/",
+      "effectiveHan": 318,
+      "outgoing": 25,
+      "contentGrade": "T",
+      "depth": 3
+    },
+    {
+      "url": "/research/price/budget/",
+      "effectiveHan": 243,
+      "outgoing": 73,
+      "contentGrade": "T",
+      "depth": 3
+    },
+    {
+      "url": "/research/traffic/measurement/",
+      "effectiveHan": 459,
+      "outgoing": 25,
+      "contentGrade": "T",
+      "depth": 3
+    }
+  ]
+}
