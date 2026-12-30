@@ -1,3 +1,4 @@
+import { robotsMeta, robotsText } from "../src/indexing.ts";
 import { units } from "../src/questions.ts";
 import { snapshot, base, read, save, hash, id, dir } from "./inventory.mjs";
 import { Converter } from "opencc-js";
@@ -6,6 +7,8 @@ import assert from "node:assert/strict";
 import { load } from "cheerio";
 import { answers } from "../src/depth.ts";
 import { brands, plans } from "../src/data.ts";
+const production = read("dist/robots.txt") === robotsText(true);
+assert.equal(read("dist/robots.txt"), robotsText(production));
 const json = (f) => JSON.parse(read(f)),
   prior = json("baseline/v3/PAGE-DEPTH-MANIFEST.json"),
   fingerprintsV3 = json("baseline/v3/CONTENT-FINGERPRINTS.json"),
@@ -753,7 +756,7 @@ for (const p of meta) {
         cluster.length
       : "不适用",
     growth: metrics.length ? metrics : null,
-    approvedForPublic: false,
+    approvedForPublic: production && p.sitemap,
     indexRule: p.indexRule,
     indexed: null,
     review: status,
@@ -775,7 +778,7 @@ for (const p of meta) {
     $("h1").length === 1,
     $('meta[property="og:url"]').attr("content") === doc,
     !!p.description,
-    p.indexRule.includes("noindex"),
+    p.indexRule === robotsMeta(u, production),
     !$("img:not([width]),img:not([height]),img:not([alt])").length,
     !graphTypes.some((t) =>
       ["FAQPage", "Product", "Offer", "Review", "AggregateRating"].includes(t),
@@ -968,7 +971,7 @@ for (let depth = 0; depth <= 5; depth++) {
     conflicts: conflicts.filter((c) => urls.includes(c.owner)).length,
     broken: 0,
     orphans: 0,
-    public: 0,
+    public: rows.filter((r) => r.approvedForPublic).length,
   });
 }
 const summary = {
@@ -1009,6 +1012,6 @@ save(
 );
 save(
   dir + "SEO-AUDIT.md",
-  `# 静态检查\n\n${checks.length} 个 HTML 均通过唯一规范地址、标题、H1、元数据、图像尺寸、JSON-LD 与预览隔离检查。地址与类型见 SEO-CHECKS.json。目录导航用面包屑，旗舰文章用 Article。保留可见问答，未声明 FAQ 富结果、商品、报价或评论。分区地图含 ${now.xml.length} 个候选规范地址，不代表已提交或收录。预览环境所有内容为 noindex，禁止提交。旧地址移除数 ${missing.length}。相关链接记录 ${summary.contextual} 条。页内重复链接 ${dups.length} 次，逐行重复品牌来源与套餐操作保留。支柱无站内正文路径 ${summary.pillarGaps} 个。\n`,
+  `# 静态检查\n\n${checks.length} 个 HTML 均通过唯一规范地址、标题、H1、元数据、图像尺寸、JSON-LD 与预览隔离检查。地址与类型见 SEO-CHECKS.json。目录导航用面包屑，旗舰文章用 Article。保留可见问答，未声明 FAQ 富结果、商品、报价或评论。分区地图含 ${now.xml.length} 个候选规范地址，不代表已提交或收录。${production ? "正式站地图中的页面允许索引，错误页保留 noindex。" : "预览环境所有内容为 noindex，禁止提交。"}旧地址移除数 ${missing.length}。相关链接记录 ${summary.contextual} 条。页内重复链接 ${dups.length} 次，逐行重复品牌来源与套餐操作保留。支柱无站内正文路径 ${summary.pillarGaps} 个。\n`,
 );
 console.log(JSON.stringify({ ...summary, levels: undefined }));

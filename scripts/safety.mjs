@@ -2,6 +2,7 @@ import fs from "node:fs";
 import assert from "node:assert/strict";
 import { load } from "cheerio";
 import { read, save, dir } from "./inventory.mjs";
+import { robotsMeta, robotsText } from "../src/indexing.ts";
 import { brands } from "../src/data.ts";
 const files = fs
   .readdirSync("dist", { recursive: true })
@@ -9,6 +10,9 @@ const files = fs
 const allowed = JSON.parse(read("content/confirmed-links.json")).map(
   (r) => r[2],
 );
+const policy = read("dist/robots.txt");
+const production = policy === robotsText(true);
+assert.equal(policy, robotsText(production));
 let registrations = 0,
   pages = 0;
 for (const file of files) {
@@ -18,7 +22,8 @@ for (const file of files) {
     ),
     file,
   );
-  if (!/\.(html|xml|js|json|txt|css|svg)$/.test(file)) continue;
+  if (file !== "_headers" && !/\.(html|xml|js|json|txt|css|svg)$/.test(file))
+    continue;
   const body = read("dist/" + file);
   assert(
     !/-----BEGIN .*PRIVATE KEY|Bearer [\w-]{20}|\/workspace\/|\/tmp\/|search-import-template|measurements\.csv|NEEDS_HUMAN_REVIEW|API_KEY=|(?:ss|vmess|vless|trojan):\/\//i.test(
@@ -28,7 +33,12 @@ for (const file of files) {
   );
   if (!file.endsWith(".html")) continue;
   const $ = load(body);
-  assert.equal($("[name=robots]").attr("content"), "noindex,nofollow");
+  assert.equal($("head meta[name=robots]").length, 1, file);
+  assert.equal(
+    $("head meta[name=robots]").attr("content"),
+    robotsMeta("/" + file, production),
+    file,
+  );
   $('a[href*="code="]').each((_, e) => {
     const a = $(e);
     assert(allowed.includes(a.attr("href")));
@@ -49,10 +59,11 @@ assert(
       body.includes("推广链接 · 可能获佣金"),
   ),
 );
-assert(read("dist/robots.txt").includes("Disallow: /"));
+assert(files.includes("404.html"));
 assert.equal(new Set(allowed).size, 14);
 assert(brands.every((b) => b.linkApproved || process.env.NO_PROMOTION));
 const result = {
+  mode: production ? "production" : "preview",
   files: files.length,
   pages,
   registrations,

@@ -8,7 +8,7 @@
   },
   "scripts": {
     "test": "node tests/test.mjs",
-    "build": "node scripts/revisions.mjs && node art.mjs && astro build && node audit.mjs",
+    "build": "node scripts/revisions.mjs && node art.mjs && astro build && node audit.mjs && node scripts/safety.mjs",
     "check": "tsc --noEmit && astro check",
     "preview": "astro preview --host 127.0.0.1",
     "content:count": "python3 scripts/run.py audit",
@@ -30,7 +30,7 @@
     "growth:weekly": "python3 scripts/run.py weekly",
     "test:e2e": "python3 scripts/run.py e2e",
     "release:check": "node scripts/release.mjs",
-    "build:production": "node scripts/release.mjs --production"
+    "build:production": "VPNMM_INDEX_MODE=production npm run build && node scripts/release.mjs --production"
   },
   "keywords": [],
   "author": "",

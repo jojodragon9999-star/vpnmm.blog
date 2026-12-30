@@ -1,3 +1,4 @@
+import { robotsMeta, robotsText } from "./src/indexing.ts";
 import { units } from "./src/questions.ts";
 import fs from "node:fs";
 import assert from "node:assert/strict";
@@ -11,7 +12,7 @@ const simp = Converter({ from: "tw", to: "cn" }),
 const read = (f) => fs.readFileSync(f, "utf8"),
   write = (f, d) =>
     fs.writeFileSync(f, typeof d === "string" ? d : JSON.stringify(d, null, 2));
-fs.mkdirSync("reports/v3", {recursive: true});
+fs.mkdirSync("reports/v3", { recursive: true });
 const rev = JSON.parse(read("content/revisions.json"));
 const approved = JSON.parse(read("tests/approved.json"));
 assert.deepEqual(
@@ -60,6 +61,7 @@ if (fs.statSync("dist/404.html").isDirectory()) {
 }
 if (!fs.existsSync("dist/.htaccess"))
   fs.copyFileSync("public/.htaccess", "dist/.htaccess");
+assert.equal(read("dist/robots.txt"), robotsText());
 const base = "https://vpnmm.blog",
   titles = new Set(),
   canon = new Set(),
@@ -81,6 +83,12 @@ for (let { url, title } of pages) {
     doc = base + url,
     t = $("head > title").text();
   assert.equal($("head > title").length, 1, url);
+  assert.equal($("head meta[name=robots]").length, 1, url);
+  assert.equal(
+    $("head meta[name=robots]").attr("content"),
+    robotsMeta(url),
+    url,
+  );
   let level = 0;
   $("main :is(h1,h2,h3,h4,h5,h6)").each((_, el) => {
     const next = Number(el.name.slice(1));
@@ -364,7 +372,8 @@ for (let file of [
   const dir = fs.statSync(file).isDirectory();
   if (!dir)
     assert(
-      /\.(html|css|js|json|webp|svg|xml|txt|jpg|htaccess)$/.test(file),
+      file === "dist/_headers" ||
+        /\.(html|css|js|json|webp|svg|xml|txt|jpg|htaccess)$/.test(file),
       file,
     );
   fs.chmodSync(file, dir ? 0o755 : 0o644);

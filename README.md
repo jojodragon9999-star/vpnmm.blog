@@ -13,7 +13,13 @@ npm run build
 npm run preview
 ```
 
-构建结果位于 `dist/`，包含目录式页面、站内检索数据、站点地图、资源和 Apache 的 `.htaccess`。当前保留预览用的 noindex 与禁止抓取设置。请在本地预览，访问控制由托管环境负责。
+构建结果位于 `dist/`，包含目录式页面、站内检索数据、站点地图、资源和 Apache 的 `.htaccess`。本地默认构建与非 main 分支预览保留 noindex 和禁止抓取设置。访问控制由托管环境负责。
+
+## 正式站与预览
+
+- Cloudflare Pages 的 `main` 构建通过 `CF_PAGES=1` 与 `CF_PAGES_BRANCH=main` 识别。正式站允许抓取，在 robots.txt 中声明 https://vpnmm.blog/sitemap.xml 。404 保持 noindex。Pages 的默认域名和部署别名通过 `public/_headers` 返回禁止索引的响应头。
+- `npm run build:production` 可在本地生成允许索引的 Apache 静态包。`npm run build:preview` 强制预览模式。两者都会替换 dist，请分开存放产物。
+- 回退至禁止索引状态时将生产构建环境变量 `VPNMM_INDEX_MODE` 设为 `preview` 并重新构建。上线后须核对实际响应，单独确认搜索平台抓取与收录。
 
 ## 维护
 
@@ -21,4 +27,4 @@ npm run preview
 - 页面与组件位于 `src/`。浏览器交互和响应式样式位于 `public/`。构建时由 `art.mjs` 生成分享图与专题插图，图标许可见 LICENSE-LUCIDE。
 - 需要 Python 3 的完整预览检查可用 `npm run build:preview`，会在项目的上一级目录写入 VPNMM-preview.html。测试与分析结果仅保存到本地 reports 目录。历史对照仅保留复算需要的价格、页面计数及正文摘要指纹。
 - 运行 `npm run test:e2e` 前，须将当前 dist 同时提供在本机 3000 端口的静态服务和 4190 端口的 Apache 2.4 服务。Apache 需要允许 .htaccess，启用 dir、rewrite、mime、expires、filter 和 deflate 模块。所有测试均应使用本地环境。
-- 项目不包含自动部署、开放索引或搜索引擎提交任务。请勿提交私有资料、访问令牌、账户配置、原始度量记录和本地报告。
+- 推送至 main 会触发已连接的 Cloudflare Pages 构建。项目不会向搜索引擎提交网址。请勿提交私有资料、访问令牌、账户配置、原始度量记录和本地报告。

@@ -19,6 +19,8 @@ checks=group('audit',{'matrix':'node scripts/growth.mjs','privacy':'node scripts
 tests=group('test',{'apache':'node tests/apache.mjs','browser':'npm test','v3':'node tests/upgrade.mjs','offline':'node test-offline.mjs','glass':'node tests/glass.mjs','cards':'node tests/brand-actions.mjs','scope':'node tests/card-scope.mjs','lines':'node tests/line-nav.mjs','timing':'node tests/interaction.mjs','reset':'node tests/reset.mjs','answers':'node tests/answers.mjs'})
 jobs={'weekly':gates+build+checks+tests,'audit':gates[2:]+checks,'e2e':tests,'preview':build+gates[2:]+checks}
 arg=argparse.ArgumentParser();arg.add_argument('job',choices=jobs);arg.add_argument('--resume',action='store_true');args=arg.parse_args()
+if args.job in ('preview','weekly'):
+ os.environ['VPNMM_INDEX_MODE']='preview'
 key=digest()
 progress=root/('checkpoint-'+args.job+'.json')
 state=json.loads(progress.read_text()) if args.resume and progress.exists() else {}

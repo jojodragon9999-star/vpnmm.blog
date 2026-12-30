@@ -1,17 +1,19 @@
+import assert from "node:assert/strict";
 import { read, save, dir } from "./inventory.mjs";
+import { robotsText } from "../src/indexing.ts";
+import "./safety.mjs";
+
+const production = read("dist/robots.txt") === robotsText(true);
+if (process.argv.includes("--production")) {
+  assert(production, "预览构建不能作为正式包");
+}
 const gate = {
+  mode: production ? "production" : "preview",
   review: "NEEDS_HUMAN_REVIEW",
-  deployment: "BLOCKED",
-  indexing: "BLOCKED",
-  deployed: false,
-  submitted: false,
-  reasons: [
-    "未收到本轮正式部署或提交索引授权",
-    "未完成人工审核",
-    "预览产物为 noindex，禁止直接作为开放索引版本",
-  ],
+  deployment: "NOT_CHECKED",
+  indexing: production ? "ALLOWED_FOR_CANONICAL_PAGES" : "BLOCKED",
+  submittedByScript: false,
   technical: JSON.parse(read(dir + "privacy.json")).status,
 };
 save(dir + "RELEASE.json", gate);
 console.log(gate);
-if (process.argv.includes("--production")) process.exitCode = 2;

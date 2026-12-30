@@ -1,0 +1,8 @@
+https://vpnmm-blog.pages.dev/*
+  X-Robots-Tag: noindex, nofollow
+
+https://:deployment.vpnmm-blog.pages.dev/*
+  X-Robots-Tag: noindex, nofollow
+
+/robots.txt
+  Cache-Control: public, max-age=300, must-revalidate
